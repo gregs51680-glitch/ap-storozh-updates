@@ -1,8 +1,8 @@
 {
-    "versionCode":  "16",
-    "versionName":  "2.14",
-    "url":  "https://raw.githubusercontent.com/gregs51680-glitch/ap-storozh-updates/main/ap-storozh-v16.apk",
-    "sha256":  "BE1DE587CFCB7D58DA6450FE3C7FE13B4DCB7DD45260DB9A2C827C390F8BB0BF",
-    "size":  880054,
-    "notes":  "AP-Сторож 2.14: исправлена доставка данных боту. Приложение теперь пишет в канал через бота-курьера, поэтому SmartHomeEye эти сообщения видит и разбирает сам — адрес сторожа и отчёты приходят автоматически, без пересылки руками. Телефон при запуске и при смене IP сообщает свой адрес, смотреть командой /apip. Остальное как раньше: тревога о пропаже света в личку, отчёты в канал, статистика питания."
+  "versionCode": 17,
+  "versionName": "2.15",
+  "url": "https://raw.githubusercontent.com/gregs51680-glitch/ap-storozh-updates/main/ap-storozh-v17.apk",
+  "sha256": "E38B831AD81D840C354F34F46388A2BF6B311FBA7F4755E0D862632F6C3DC31B",
+  "size": 880638,
+  "notes": "AP-Сторож 2.15: экономия SMS. Ответы на SMS-команды теперь уходят в Telegram, SMS отправляется только если интернета нет. Двойные ответы («Включаю…» + результат) заменены одним, STATUS укладывается в одну SMS (AP:on B:87% Net:1 F:0)."
 }
