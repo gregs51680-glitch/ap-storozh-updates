@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-05T00:51:52",
+  "mode": "auto",
+  "auto_mode": "off",
+  "socket_on": false,
+  "temperature": 7.4,
+  "temperature_ts": "2026-12-05T00:51:41",
+  "on_temp": 5.0,
+  "off_temp": 8.0,
+  "power_w": 2000.0,
+  "tariff": 6.0,
+  "today": {
+    "day": "2026-12-05",
+    "minutes": 0,
+    "hours": 0.0,
+    "kwh": 0.0,
+    "cost_rub": 0.0
+  },
+  "yesterday": {
+    "day": "2026-12-04",
+    "minutes": 0,
+    "hours": 0.0,
+    "kwh": 0.0,
+    "cost_rub": 0.0
+  }
+}
