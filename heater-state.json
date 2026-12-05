@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-05T05:30:28",
+  "updated": "2026-12-05T05:40:28",
   "mode": "auto",
   "auto_mode": "off",
   "socket_on": false,
   "temperature": 7.4,
-  "temperature_ts": "2026-12-05T05:29:29",
+  "temperature_ts": "2026-12-05T05:39:29",
   "on_temp": 5.0,
   "off_temp": 8.0,
   "power_w": 2000.0,
