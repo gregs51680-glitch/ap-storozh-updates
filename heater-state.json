@@ -1,26 +1,55 @@
 {
-  "updated": "2026-12-05T10:10:28",
-  "mode": "auto",
-  "auto_mode": "off",
-  "socket_on": false,
-  "temperature": 8.2,
-  "temperature_ts": "2026-12-05T10:09:29",
-  "on_temp": 5.0,
-  "off_temp": 8.0,
-  "power_w": 2000.0,
-  "tariff": 6.0,
-  "today": {
-    "day": "2026-12-05",
-    "minutes": 0,
-    "hours": 0.0,
-    "kwh": 0.0,
-    "cost_rub": 0.0
+  "updated": "2026-12-05T10:14:55",
+  "boiler": {
+    "name": "Котел",
+    "burning": false,
+    "minutes_today": 95.8,
+    "hours_today": 1.6,
+    "cycles_today": 1,
+    "minutes_yesterday": 231.4,
+    "hours_yesterday": 3.86,
+    "last_on": null
   },
-  "yesterday": {
-    "day": "2026-12-04",
-    "minutes": 0,
-    "hours": 0.0,
-    "kwh": 0.0,
-    "cost_rub": 0.0
+  "gas": {
+    "price_per_m3": 0.602,
+    "today": {
+      "m3": 8.48,
+      "rub": 5.11,
+      "source": "estimate"
+    },
+    "yesterday": {
+      "m3": 28.97,
+      "rub": 17.44,
+      "source": "estimate"
+    },
+    "boiler_minutes_today": 95.8
+  },
+  "temperature": {
+    "room": 8.2,
+    "room_ts": "2026-12-05T09:40:29",
+    "outdoor": 1.6
+  },
+  "heater": {
+    "mode": "auto",
+    "auto_mode": "off",
+    "socket_on": false,
+    "on_temp": 5.0,
+    "off_temp": 8.0,
+    "power_w": 2000.0,
+    "tariff": 6.0,
+    "today": {
+      "day": "2026-12-05",
+      "minutes": 0,
+      "hours": 0.0,
+      "kwh": 0.0,
+      "cost_rub": 0.0
+    },
+    "yesterday": {
+      "day": "2026-12-04",
+      "minutes": 0,
+      "hours": 0.0,
+      "kwh": 0.0,
+      "cost_rub": 0.0
+    }
   }
 }
