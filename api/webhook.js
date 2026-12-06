@@ -34,13 +34,14 @@ function plural(n, one, two, five) {
   return five;
 }
 
-function fmtMinutes(mins) {
+function fmtMinutes(mins, acc) {
   mins = Math.trunc(mins || 0);
   const h = Math.floor(mins / 60);
   const m = mins % 60;
   const parts = [];
   if (h) parts.push(h + ' ' + plural(h, 'час', 'часа', 'часов'));
-  if (m) parts.push(m + ' ' + plural(m, 'минута', 'минуты', 'минут'));
+  // после слова «работал» — винительный падеж: «1 минуту», но «1 час»
+  if (m) parts.push(m + ' ' + plural(m, acc ? 'минуту' : 'минута', 'минуты', 'минут'));
   return parts.length ? parts.join(', ') : 'меньше минуты';
 }
 
@@ -60,6 +61,23 @@ function fmtMoney(v) {
   return n + ' ' + plural(n, 'рубль', 'рубля', 'рублей');
 }
 
+/** Родительный падеж для «около …»: «около 3 рублей», «около 21 рубля». */
+function fmtMoneyGen(v) {
+  if (v === null || v === undefined) return null;
+  if (v < 1) return Math.round(v * 100) + ' копеек';
+  const n = Math.round(v);
+  return n + ' ' + plural(n, 'рубля', 'рублей', 'рублей');
+}
+
+/** Тариф с правильным словом: «6 рублей», «0.602 рубля», «1 рубль». */
+function fmtTariff(v) {
+  if (v === null || v === undefined || v === '') return 'неизвестен';
+  const whole = Math.round(v) === v;
+  const s = whole ? String(Math.round(v)) : String(Math.round(v * 1000) / 1000);
+  if (!whole) return s + ' рубля';
+  return s + ' ' + plural(Math.round(v), 'рубль', 'рубля', 'рублей');
+}
+
 function fmtTemp(v) {
   if (v === null || v === undefined) return 'нет данных';
   return (Math.round(v * 10) / 10).toFixed(1) + ' градуса';
@@ -76,7 +94,7 @@ function gasText(gas, which) {
   const d = (gas || {})[which] || {};
   if (d.m3 === null || d.m3 === undefined) return null;
   let text = fmtM3(d.m3);
-  const money = fmtMoney(d.rub);
+  const money = fmtMoneyGen(d.rub);
   if (money) text += ', около ' + money;
   return text;
 }
@@ -96,8 +114,8 @@ function build(state, command) {
     let mode = modes[heater.mode] || 'авто';
     if (heater.mode === 'auto' && autos[heater.auto_mode]) mode = 'авто, ' + autos[heater.auto_mode];
     return 'Обогреватель: ' + mode + ', розетка ' + (heater.socket_on ? 'включена' : 'выключена') +
-      '. Сегодня работал ' + fmtMinutes(day.minutes || 0) + ', это примерно ' + (day.kwh || 0) +
-      ' киловатт-часа и ' + fmtMoney(day.cost_rub) + ' по тарифу ' + tariffEl + ' за киловатт-час.';
+      '. Сегодня работал ' + fmtMinutes(day.minutes || 0, true) + ', это примерно ' + (day.kwh || 0) +
+      ' киловатт-часа и ' + fmtMoney(day.cost_rub) + ' по тарифу ' + fmtTariff(tariffEl) + ' за киловатт-час.';
   }
 
   if (/газ|куб|топлив|счётчик|счетчик/.test(command)) {
@@ -109,14 +127,14 @@ function build(state, command) {
     if (!parts.length) {
       return 'Показаний газового счётчика за эти сутки нет, посчитать не могу. Пришлите фото счётчика боту.';
     }
-    if (priceGas) parts.push('Тариф газа ' + priceGas + ' рубля за кубометр.');
+    if (priceGas) parts.push('Тариф газа ' + fmtTariff(priceGas) + ' за кубометр.');
     return parts.join(' ');
   }
 
   if (/сколько работал|время работы|наработал|работал|горел|топил/.test(command)) {
     const m = boiler.minutes_today || 0;
-    const today = m ? 'Сегодня котёл работал ' + fmtMinutes(m) : 'Сегодня котёл ещё не работал';
-    return boilerState(boiler) + '. ' + today + '. Вчера — ' + fmtMinutes(boiler.minutes_yesterday || 0) + '.';
+    const today = m ? 'Сегодня котёл работал ' + fmtMinutes(m, true) : 'Сегодня котёл ещё не работал';
+    return boilerState(boiler) + '. ' + today + '. Вчера — ' + fmtMinutes(boiler.minutes_yesterday || 0, true) + '.';
   }
 
   if (/температура|градус|тепло|холодно/.test(command)) {
@@ -125,8 +143,8 @@ function build(state, command) {
 
   if (/тариф|цена|ставка/.test(command)) {
     const parts = [];
-    if (priceGas) parts.push('Газ: ' + priceGas + ' рубля за кубометр');
-    parts.push('электричество: ' + tariffEl + ' рубля за киловатт-час');
+    if (priceGas) parts.push('Газ: ' + fmtTariff(priceGas) + ' за кубометр');
+    parts.push('электричество: ' + fmtTariff(tariffEl) + ' за киловатт-час');
     return parts.join(', ') + '.';
   }
 
@@ -136,7 +154,7 @@ function build(state, command) {
 
   let text = boilerState(boiler) + '.';
   const m = boiler.minutes_today || 0;
-  text += m ? ' Сегодня работал ' + fmtMinutes(m) + '.' : ' Сегодня ещё не работал.';
+  text += m ? ' Сегодня работал ' + fmtMinutes(m, true) + '.' : ' Сегодня ещё не работал.';
   const gasToday = gasText(gas, 'today');
   if (gasToday) text += ' За сегодня газа: ' + gasToday + '.';
   return text;
