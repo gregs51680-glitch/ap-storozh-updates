@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T16:20:28",
+  "updated": "2026-12-06T16:30:28",
   "boiler": {
     "name": "Котел",
     "burning": false,
@@ -30,11 +30,11 @@
     "outdoor": 0.6
   },
   "heater": {
-    "mode": "off",
-    "auto_mode": "off",
+    "mode": "auto",
+    "auto_mode": "full",
     "socket_on": false,
-    "on_temp": 5.0,
-    "off_temp": 8.0,
+    "on_temp": 3.0,
+    "off_temp": 5.0,
     "power_w": 2000.0,
     "tariff": 6.0,
     "today": {
