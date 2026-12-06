@@ -174,6 +174,16 @@ module.exports = async (req, res) => {
   const session = event.session || {};
   const command = String(request.command || request.original_utterance || '').trim().toLowerCase();
 
+  // Служебный пинг платформы: ответ сразу, без обращений к данным.
+  if (String(request.original_utterance || '').trim().toLowerCase() === 'ping') {
+    res.status(200).json({
+      version: event.version || '1.0',
+      session,
+      response: { text: '1', tts: '', end_session: false },
+    });
+    return;
+  }
+
   let text;
   try {
     if (!command) {
