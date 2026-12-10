@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-10T04:50:32",
+  "updated": "2026-12-10T05:00:32",
   "boiler": {
     "name": "Котел",
     "burning": true,
-    "minutes_today": 34.0,
-    "hours_today": 0.57,
+    "minutes_today": 44.0,
+    "hours_today": 0.73,
     "cycles_today": 1,
     "minutes_yesterday": 222.0,
     "hours_yesterday": 3.7,
@@ -13,21 +13,21 @@
   "gas": {
     "price_per_m3": 0.602,
     "today": {
-      "m3": 2.69,
-      "rub": 1.62,
+      "m3": 3.48,
+      "rub": 2.1,
       "source": "estimate"
     },
     "yesterday": {
-      "m3": 20.27,
-      "rub": 12.2,
+      "m3": 21.07,
+      "rub": 12.68,
       "source": "estimate"
     },
-    "boiler_minutes_today": 34.0
+    "boiler_minutes_today": 44.0
   },
   "temperature": {
     "room": 6.8,
     "room_ts": "2026-12-10T04:32:32",
-    "outdoor": -1.0
+    "outdoor": -1.3
   },
   "heater": {
     "mode": "auto",
