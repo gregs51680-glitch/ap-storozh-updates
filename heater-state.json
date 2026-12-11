@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-11T18:10:32",
+  "updated": "2026-12-11T18:20:32",
   "boiler": {
     "name": "Котел",
     "burning": false,
     "minutes_today": 66.1,
     "hours_today": 1.1,
-    "cycles_today": 3,
+    "cycles_today": 5,
     "minutes_yesterday": 174.1,
     "hours_yesterday": 2.9,
     "last_on": null
