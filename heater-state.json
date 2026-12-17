@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17T15:47:39",
+  "updated": "2026-12-17T15:57:39",
   "boiler": {
     "name": "Котел",
     "burning": true,
-    "minutes_today": 613.9,
-    "hours_today": 10.23,
+    "minutes_today": 623.9,
+    "hours_today": 10.4,
     "cycles_today": 1,
     "minutes_yesterday": 1196.3,
     "hours_yesterday": 19.94,
@@ -22,7 +22,7 @@
       "rub": 10.44,
       "source": "counter"
     },
-    "boiler_minutes_today": 613.9
+    "boiler_minutes_today": 623.9
   },
   "temperature": {
     "room": 7.3,
