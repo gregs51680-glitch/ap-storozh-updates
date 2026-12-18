@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T08:45:10",
+  "updated": "2026-12-18T09:05:10",
   "boiler": {
     "name": "Котел",
     "burning": false,
@@ -25,13 +25,13 @@
     "boiler_minutes_today": 120.0
   },
   "temperature": {
-    "room": 7.8,
-    "room_ts": "2026-12-18T06:36:32",
+    "room": 7.7,
+    "room_ts": "2026-12-18T09:01:11",
     "rooms": [
       {
         "name": "Котельная",
-        "temperature": 7.8,
-        "ts": "2026-12-18T06:36:32"
+        "temperature": 7.7,
+        "ts": "2026-12-18T09:01:11"
       },
       {
         "name": "Подвал",
