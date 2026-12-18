@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T21:53:52",
+  "updated": "2026-12-18T22:03:52",
   "boiler": {
     "name": "Котел",
     "burning": false,
@@ -35,11 +35,11 @@
       },
       {
         "name": "Подвал",
-        "temperature": 9.2,
-        "ts": "2026-12-18T20:53:53"
+        "temperature": 9.3,
+        "ts": "2026-12-18T21:55:53"
       }
     ],
-    "outdoor": 0.6
+    "outdoor": 1.0
   },
   "heater": {
     "mode": "auto",
