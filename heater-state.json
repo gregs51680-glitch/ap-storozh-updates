@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-19T12:12:32",
+  "updated": "2026-12-19T12:22:32",
   "boiler": {
     "name": "Котел",
-    "burning": false,
+    "burning": true,
     "minutes_today": 94.0,
     "hours_today": 1.57,
-    "cycles_today": 1,
+    "cycles_today": 2,
     "minutes_yesterday": 234.0,
     "hours_yesterday": 3.9,
-    "last_on": null
+    "last_on": "2026-12-19T12:20:32"
   },
   "gas": {
     "price_per_m3": 0.602,
