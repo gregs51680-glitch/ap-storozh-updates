@@ -1,8 +1,8 @@
 {
-  "versionCode": 22,
-  "versionName": "2.20",
-  "url": "https://raw.githubusercontent.com/gregs51680-glitch/ap-storozh-updates/main/ap-storozh-v22.apk",
-  "sha256": "1AEB335F7C16FA82A28B49A415D5D73CB23274713831B80869083AE4360525F7",
-  "size": 697993,
-  "notes": "AP-Sitorozh 2.20: local Tuya readings are sent to SmartHomeEye in a separate tuya-report JSON document through the existing Telegram channel, without Tuya Cloud. Each poll is packaged with device IDs, timestamps, DPS and errors. Up to 12 unsent batches are kept on the phone; delivered batches are removed without losing newly added readings. SmartHomeEye normalizes DPS using the existing device mappings, stores normalized events and raw reports, and deduplicates repeated deliveries. Tuya 3.1/3.3/3.4/3.5 local polling and previous SMS/Telegram fallback fixes are retained."
+  "versionCode": 23,
+  "versionName": "2.21",
+  "url": "https://raw.githubusercontent.com/gregs51680-glitch/ap-storozh-updates/main/ap-storozh-v23.apk",
+  "sha256": "9B20CBE32C2313DD0E5A1B796705CD1FBC46A65C9D3B6FCFA310C3A8AA34DA14",
+  "size": 702089,
+  "notes": "AP-Sitorozh 2.21: более устойчивый локальный опрос Tuya по LAN. Кэш адреса прибора больше не стирается после первой же неудачи: раньше одного таймаута хватало, чтобы опрос ушёл в поиск через discovery и ARP, которые на телефоне-точке доступа часто пусты, и прибор до перезагрузки оставался «не найден в локальной сети». Теперь адрес сохраняется, делается повторная попытка после короткой паузы, а сброс кэша происходит только после трёх неудач подряд (на случай смены DHCP-адреса). В ошибку добавлено число попыток и счётчик неудач — по отчёту видно, что именно пробовали. Отчёты tuya-report, ограниченная очередь, нормализация и защита от повторов сохранены."
 }
