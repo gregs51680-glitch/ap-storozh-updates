@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "2.23",
-  "url": "https://raw.githubusercontent.com/gregs51680-glitch/ap-storozh-updates/main/ap-storozh-v25.apk",
-  "sha256": "E56EC5E41E32895AD6EFFB0EDE0E5ABA67B98D1909C11311B1333D609EF003F0",
+  "versionCode": 26,
+  "versionName": "2.24",
+  "url": "https://raw.githubusercontent.com/gregs51680-glitch/ap-storozh-updates/main/ap-storozh-v26.apk",
+  "sha256": "2B031621E5B5E9B3FE723FBF0EB804EF9B321B952CE90F38BEDD59B04EA0D08A",
   "size": 706185,
-  "notes": "AP-Сторож 2.23 (build v25)\n\nПодписан и опубликован через release_apk.py."
+  "notes": "v2.24: датчики «Котельная» и «Подвал» опрашиваются через сторожа\n\n- APK теперь сканирует подседь точки доступа по порту 6668 для всех приборов,\n  а не только для котла. Датчики «Котельная» (id 4) и «Подвал» (id 6)\n  получают свои показания локально через сторожа, не тратя квоту Tuya Cloud.\n- Бот: новая проверка ap_local_device_fresh — датчик пропускает облачный опрос,\n  если в недавнем tuya-report есть непустые dps именно для этого устройства.\n- Датчики за zigbee-шлюзом, которые не отвечают по LAN, по-прежнему ходят в\n  облако (поведение не меняется).\n- Требуется переустановка APK 2.24 на телефон сторожа."
 }
