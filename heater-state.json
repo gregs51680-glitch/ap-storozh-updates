@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T11:00:20",
+  "updated": "2026-12-28T11:10:20",
   "boiler": {
     "name": "Котел",
     "burning": false,
@@ -39,7 +39,7 @@
         "ts": "2026-12-26T05:40:31"
       }
     ],
-    "outdoor": 0.6
+    "outdoor": 0.8
   },
   "heater": {
     "mode": "auto",
