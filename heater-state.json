@@ -1,13 +1,13 @@
 {
-  "updated": "2027-01-01T12:35:04",
+  "updated": "2027-01-01T12:42:12",
   "boiler": {
     "name": "Котел",
     "burning": false,
     "minutes_today": 75.1,
     "hours_today": 1.25,
     "cycles_today": 1,
-    "minutes_yesterday": 936.2,
-    "hours_yesterday": 15.6,
+    "minutes_yesterday": 250.2,
+    "hours_yesterday": 4.17,
     "last_on": null
   },
   "gas": {
@@ -18,8 +18,8 @@
       "source": "estimate"
     },
     "yesterday": {
-      "m3": 34.24,
-      "rub": 20.61,
+      "m3": 11.01,
+      "rub": 6.63,
       "source": "estimate"
     },
     "boiler_minutes_today": 75.1
